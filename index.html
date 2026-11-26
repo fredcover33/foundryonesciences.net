@@ -170,13 +170,15 @@
 
   .field { margin-top: 1.15rem; }
   .field label { display: block; font-family: var(--ui); font-weight: 500; font-size: 1rem; margin-bottom: 0.3rem; }
-  .field input[type="text"], .field input[type="email"], .field textarea, .field select {
+  .field input[type="text"], .field input[type="email"], .field input[type="search"], .field textarea, .field select {
     width: 100%; font: inherit; font-family: var(--ui); font-size: max(1rem, 1em);
     color: var(--navy); background: #fffdf9;
     border: 1px solid #6b7385; border-radius: 0;
     padding: 0.8rem 0.9rem; min-height: 3rem;
   }
   .field textarea { resize: vertical; line-height: 1.45; }
+  /* The honeypot. A person never sees it; a form filler does. */
+  .field.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .choices { list-style: none; margin-top: 0.8rem; border-top: 1px solid var(--rule); }
   .choices li { border-bottom: 1px solid var(--rule); }
@@ -298,6 +300,45 @@
   .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); margin-top: 2.2rem; }
   .btn-gold:hover { background: var(--gold2); }
 
+  /* ── What it costs ── */
+  .prices { list-style: none; margin-top: 2.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3rem; }
+  .prices li { display: flex; flex-direction: column; align-items: flex-start; padding-block: 1.4rem 1.8rem; border-top: 1px solid var(--rule-gold); }
+  .prices b { font-family: var(--display); font-weight: 400; font-size: 1.85rem; line-height: 1.12; }
+  .price { display: block; margin-top: 0.5rem; font-family: var(--display); font-size: 2.1rem; color: var(--gold2); line-height: 1.1; }
+  .price .per { display: block; font-family: var(--ui); font-weight: 300; font-size: 1rem; color: var(--muted); margin-top: 0.2rem; }
+  .prices p { font-family: var(--ui); font-weight: 300; font-size: 1.04rem; line-height: 1.5; margin-top: 0.9rem; margin-bottom: 1.6rem; max-width: none; }
+  /* auto, so the three buttons line up along the bottom whatever the text above */
+  .prices .btn-gold { margin-top: auto; }
+
+  /* ── The Ledger ── */
+  .ledger-box { margin-top: 2.2rem; border-top: 1px solid var(--rule-gold); padding-top: 1.4rem; }
+  .ledger-box .count { font-family: var(--ui); font-size: 1.04rem; color: var(--muted); }
+  .ledger-box .field { max-width: 32em; }
+  .ledger-box label { display: block; font-family: var(--ui); font-weight: 500; font-size: 1rem; margin-bottom: 0.3rem; }
+  .ledger-box .hint { color: var(--muted); }
+  .ledger-box #ledger-found { margin-top: 0.5rem; min-height: 1.6rem; }
+  #ledger-details { margin-top: 1.8rem; border-top: 1px solid var(--rule-gold); }
+  #ledger-details summary { font-family: var(--ui); font-size: 1.05rem; padding-block: 0.9rem; cursor: pointer; }
+  .prints { list-style: none; counter-reset: print; }
+  .prints li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 7rem; gap: 0.5rem 1rem; align-items: baseline; padding-block: 0.7rem; border-top: 1px solid var(--rule-gold); font-family: var(--ui); font-size: 1rem; }
+  .prints li[hidden] { display: none; }
+  .prints .seq { color: var(--muted); }
+  .prints .print { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.92rem; word-break: break-all; color: var(--paper); }
+  .prints .when { color: var(--muted); }
+  .prints li.is-hit .print { color: var(--gold2); }
+
+  /* ── Findings: the layout, the slot and the notice ── */
+  .parts { list-style: none; counter-reset: part; }
+  .parts .part, .finding .part { padding-block: 0.9rem; border-top: 1px solid var(--rule-gold); }
+  .parts h4, .finding h4 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+  .parts .part-ask { font-family: var(--ui); font-weight: 300; font-size: 1rem; color: var(--ink-soft); margin-top: 0.2rem; max-width: none; }
+  .parts .part-body { display: block; margin-top: 0.5rem; }
+  .parts .part-body .bar { display: block; margin-top: 0.35rem; }
+  .finding .part-text { font-family: var(--ui); font-size: 1.04rem; line-height: 1.55; margin-top: 0.4rem; max-width: 40em; }
+  .finding-notice { margin-top: 1.6rem; padding: 1rem 1.2rem; border: 1px solid var(--rule-gold); border-left: 4px solid var(--gold); }
+  .finding-notice p { font-family: var(--ui); font-size: 1rem; line-height: 1.5; margin: 0; max-width: 40em; }
+  .vow { margin-top: 1.8rem; font-family: var(--display); font-size: 1.35rem; line-height: 1.3; color: var(--gold2); max-width: 30em; }
+
   footer { border-top: 1px solid var(--rule-gold); padding-block: 2.6rem 3.2rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 3rem; align-items: baseline; }
   footer .brand-line { color: var(--muted); }
@@ -311,6 +352,7 @@
     .desk-grid, .two, .now-next { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
     .file { position: static; }
     .boards, .docket { grid-template-columns: minmax(0, 1fr); }
+    .prices { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .opening { min-height: 0; padding-block: 3.5rem 2.4rem; }
   }
   @media (max-width: 540px) {
@@ -328,6 +370,8 @@
     .outline li:nth-child(3) { margin-left: 10%; }
     .outline li:nth-child(4) { margin-left: 15%; }
     .inside { padding-block: 3.6rem; }
+    .prints li { grid-template-columns: 2.8rem minmax(0, 1fr); }
+    .prints .when { grid-column: 2; }
   }
 </style>
 <style id="fos-gate-style">
@@ -508,6 +552,8 @@
       <ul>
         <li><a href="#case">Open a case</a></li>
         <li><a href="#dossier">The Dossier</a></li>
+        <li><a href="#pricing">What it costs</a></li>
+        <li><a href="#ledger">The Ledger</a></li>
         <li><a href="#map">The Map</a></li>
         <li><a href="#status">What is open</a></li>
       </ul>
@@ -537,6 +583,8 @@
     <section class="wrap desk" id="case">
       <h2 id="case-h">Open a case file</h2>
       <p class="intro">Six short questions. As you answer, the outline fills in, and each line is narrower than the one above it. That outline is your case file. Leave out any patient&rsquo;s name or identifying detail.</p>
+      <p class="intro" id="intake-privacy">Your answers stay in this page until you send the file. Sending it opens a message in your own mail program, so nothing you type here is stored on this page or in your browser.</p>
+      <p class="intro" id="cases-opened" hidden></p>
 
       <div class="desk-grid">
         <form id="case-form" action="mailto:fredcover@foundryonesciences.com" method="post" enctype="text/plain" aria-labelledby="case-h">
@@ -630,6 +678,10 @@
               <input type="email" id="email" name="email" maxlength="120" required autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-hint" aria-invalid="false" data-error="email-error">
               <p class="error-msg" id="email-error"><span role="img" aria-label="Error">&#9888;</span> Enter an email address in the format you@example.com.</p>
             </div>
+            <div class="field trap" aria-hidden="true">
+              <label for="trap">Leave this box empty</label>
+              <input type="text" id="trap" name="trap" tabindex="-1" autocomplete="off">
+            </div>
           </fieldset>
 
           <div class="step-nav">
@@ -642,13 +694,14 @@
 
         <div class="filed" id="filed" hidden>
           <h3 id="filed-h" tabindex="-1">Your case file is ready to send.</h3>
+          <p class="note" id="filed-state" hidden></p>
           <pre id="filed-text"></pre>
           <div class="step-nav">
             <a class="btn btn-go" id="send" href="mailto:fredcover@foundryonesciences.com">Send it to the bureau</a>
             <button type="button" class="btn btn-back" id="copy">Copy the case file</button>
             <button type="button" class="btn btn-back" id="edit">Change an answer</button>
           </div>
-          <p class="note">Sending opens a message in your own mail program, addressed to the bureau at <span id="bureau-address">fredcover@foundryonesciences.com</span>. Nothing you typed is stored on this page. If the message opens short or empty, or no mail program opens, copy the case file and send it to that address yourself. The bureau reads every file and replies to the cases it can take.</p>
+          <p class="note" id="filed-note">Sending opens a message in your own mail program, addressed to the bureau at <span id="bureau-address">fredcover@foundryonesciences.com</span>. Nothing you typed is stored on this page or in your browser. If the message opens short or empty, or no mail program opens, copy the case file and send it to that address yourself. The bureau reads every file and replies to the cases it can take.</p>
         </div>
 
         <aside class="file" aria-labelledby="file-h">
@@ -670,7 +723,7 @@
   <div class="wrap two">
     <div>
       <h2 id="dossier-h">What comes back is a file, not an essay.</h2>
-      <p>A Dossier will name everything that could be involved in your question and say how far the evidence goes for each one. Every line will cite one source and carry a word-for-word quote from it, so you can check the file yourself.</p>
+      <p>A Dossier will name everything that could be involved in your question and say how far the evidence goes for each one. Every line will cite one source and carry a word-for-word quote from it, so you can check the file yourself. Every Dossier states the case for a finding as fully as the case against it.</p>
       <dl class="states">
         <div><dt>Culprit</dt><dd>The file&rsquo;s counting rule was met. It does not mean a cause is proven.</dd></div>
         <div><dt>Suspect</dt><dd>It has the means and the opportunity.</dd></div>
@@ -684,6 +737,7 @@
         <li>A line that fails a check is struck.</li>
       </ul>
       <p class="quiet">These rules already run inside the engine on physician cases. The Dossier will put them on the page in front of you.</p>
+      <p class="vow">We never stop looking, because we hope never to stop finding.</p>
     </div>
 
     <div class="sheet" role="group" aria-label="Specimen layout of a Dossier. No findings are shown.">
@@ -717,6 +771,72 @@
 
       <h3>Struck from the file</h3>
       <p class="struck">Each line that failed a check will be listed here with the check it failed.</p>
+
+      <h3 id="layout-h">How a finding is laid out</h3>
+      <ol class="parts" id="finding-layout" aria-labelledby="layout-h">
+        <li class="part"><h4>The finding</h4><p class="part-ask">One or two sentences.</p><span class="part-body"><span class="bar" style="width:90%"></span><span class="bar" style="width:78%"></span><span class="visually-hidden">text withheld</span></span></li>
+        <li class="part"><h4>The case for</h4><p class="part-ask">Why it should, may or could work, on the evidence.</p><span class="part-body"><span class="bar" style="width:90%"></span><span class="bar" style="width:78%"></span><span class="bar" style="width:78%"></span><span class="visually-hidden">text withheld</span></span></li>
+        <li class="part"><h4>The case against</h4><p class="part-ask">What stands in its way.</p><span class="part-body"><span class="bar" style="width:90%"></span><span class="bar" style="width:78%"></span><span class="bar" style="width:78%"></span><span class="visually-hidden">text withheld</span></span></li>
+        <li class="part"><h4>Not yet studied</h4><p class="part-ask">What nobody has tried or measured. An open question is stated as an opening, not as a failure.</p><span class="part-body"><span class="bar" style="width:90%"></span><span class="bar" style="width:78%"></span><span class="visually-hidden">text withheld</span></span></li>
+        <li class="part"><h4>What it would take</h4><p class="part-ask">The work a user would do past the engine&rsquo;s work.</p><span class="part-body"><span class="bar" style="width:90%"></span><span class="bar" style="width:78%"></span><span class="visually-hidden">text withheld</span></span></li>
+      </ol>
+      <aside class="finding-notice" role="note" aria-label="Original finding notice"><p>This is an original finding of the MRS Engine. It is conclusive only on the data contained and researched in it. Carrying a finding forward to confirmation, clinical testing and production is the responsibility of the user.</p></aside>
+    </div>
+  </div>
+</section>
+
+<section class="inside alt" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <h2 id="pricing-h">What a Dossier costs, and the order things happen in.</h2>
+    <p>Opening a case file costs nothing. The bureau reads every file and replies to the cases it can take. Payment comes after that: it buys a Dossier on a case the bureau has already accepted. If the bureau cannot take your case, there is nothing to pay.</p>
+    <p class="quiet">No delivery date is promised, and no finding is promised. What is promised is the format: every line carries its state, its evidence category, and a word-for-word quote from one source you can go and read.</p>
+
+    <ol class="prices">
+      <li>
+        <b>The Dossier</b>
+        <span class="price">$2,500 <span class="per">one time, per accepted case</span></span>
+        <p>Everything the engine finds on your question, named and graded: who is involved, how far the evidence goes for each one, every line quoted from its source, and the lines that failed a check listed with the check they failed.</p>
+        <a class="btn btn-gold" href="https://buy.stripe.com/bJeaEWfSafvC3nkejA6sw00" rel="noopener">Pay for a Dossier</a>
+      </li>
+      <li>
+        <b>The Priority Dossier</b>
+        <span class="price">$7,500 <span class="per">one time, per accepted case</span></span>
+        <p>The same Dossier, placed ahead of the bureau&rsquo;s other accepted cases. It buys a position in the queue, not a date and not a result.</p>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm28q5dwcjq7DA8Zg6sw01" rel="noopener">Pay for a Priority Dossier</a>
+      </li>
+      <li>
+        <b>The Watch</b>
+        <span class="price">$250 <span class="per">per month, per open case</span></span>
+        <p>A case stays open after its Dossier. When a new trial, a new safety report or a new paper touches it, you hear. The Watch comes with the first Dossiers: no alerts are running yet, and billing starts the day you subscribe.</p>
+        <a class="btn btn-gold" href="https://buy.stripe.com/aFaaEW5dwcjq8HEgrI6sw02" rel="noopener">Subscribe to the Watch</a>
+      </li>
+    </ol>
+    <p class="quiet">Payment is handled by Stripe on Stripe&rsquo;s own pages. This page never sees a card number. Open a case file first, so the bureau has something to reply to.</p>
+    <a class="btn btn-gold" href="#case">Open a case file</a>
+  </div>
+</section>
+
+<section class="inside" id="ledger" aria-labelledby="ledger-h">
+  <div class="wrap">
+    <h2 id="ledger-h">The Ledger: a fingerprint now, the finding later.</h2>
+    <p>Each line below is a fingerprint of one sealed finding, posted on the date shown beside it. A fingerprint is a short string worked out from the sealed file itself; it says nothing about what the finding is.</p>
+    <p>When a finding is unsealed, anyone can run the same calculation on the unsealed file and check that it matches the fingerprint posted here. The date is the date the fingerprint went up on this page, and nothing more: it is not a claim that the fingerprint was public before then.</p>
+
+    <div class="ledger-box">
+      <p class="count" id="ledger-count">The Ledger is loading.</p>
+      <noscript><p class="count">The Ledger needs scripts to read its file. The fingerprints are in <code>ledger.json</code> beside this page.</p></noscript>
+      <div id="ledger-live" hidden>
+        <div class="field">
+          <label for="ledger-find">Check a fingerprint</label>
+          <span class="hint" id="ledger-find-hint">Paste a fingerprint to see whether it is on this page. Part of one is enough.</span>
+          <input type="search" id="ledger-find" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ledger-find-hint">
+          <p class="count" id="ledger-found" role="status"></p>
+        </div>
+        <details id="ledger-details">
+          <summary>Show the fingerprints</summary>
+          <ol class="prints" id="ledger-list"></ol>
+        </details>
+      </div>
     </div>
   </div>
 </section>
@@ -759,8 +879,25 @@
     </div>
     <p class="quiet">The table the engine sweeps. The Map will show which squares a case filled and which stayed empty.</p>
 
-    <p class="seal" id="seal">As of April 2026, Foundry One Sciences had scored and catalogued 71 cross-specialty findings. They are held under seal.</p>
+    <p class="seal" id="seal">As of April 2026, Foundry One Sciences had scored and catalogued 67 cross-specialty findings. They are held under seal.</p>
     <p class="quiet">The engine reads across PubMed, ClinicalTrials.gov, Europe PMC, arXiv, ChEMBL, Open Targets, Gene Ontology, Synapse and the open web.</p>
+  </div>
+</section>
+
+<!-- First published finding. Empty on purpose: nothing is published yet, so the
+     section stays hidden. To publish, write the finding into the five .part-text
+     boxes, in this order, and remove the hidden attribute. The notice stays. -->
+<section class="inside" id="first-finding" aria-labelledby="first-finding-h" hidden>
+  <div class="wrap">
+    <h2 id="first-finding-h">First published finding</h2>
+    <div class="finding" id="finding-slot">
+      <div class="part" data-part="The finding"><h4>The finding</h4><div class="part-text"></div></div>
+      <div class="part" data-part="The case for"><h4>The case for</h4><div class="part-text"></div></div>
+      <div class="part" data-part="The case against"><h4>The case against</h4><div class="part-text"></div></div>
+      <div class="part" data-part="Not yet studied"><h4>Not yet studied</h4><div class="part-text"></div></div>
+      <div class="part" data-part="What it would take"><h4>What it would take</h4><div class="part-text"></div></div>
+    </div>
+    <aside class="finding-notice" role="note" aria-label="Original finding notice"><p>This is an original finding of the MRS Engine. It is conclusive only on the data contained and researched in it. Carrying a finding forward to confirmation, clinical testing and production is the responsibility of the user.</p></aside>
   </div>
 </section>
 
@@ -823,8 +960,15 @@
 <div class="visually-hidden" id="live" aria-live="polite"></div>
 
 <script>
+'use strict';
+/* ── The one line that decides how a case file travels ──────────────────────
+   Empty: the page uses the visitor's own mail program, as it always has, and
+   shows no counter. Set to the intake endpoint's /exec URL: the page posts the
+   case file there, and falls back to mail if the post does not succeed.
+   Deployment steps are in apps_script/README.md, which is not in this repo. */
+var INTAKE = '';
+
 (function () {
-  'use strict';
   var BUREAU = 'fredcover@foundryonesciences.com';
   var DOORS = {
     disease:  { name: 'A disease',             ask: 'Which disease?' },
@@ -1028,9 +1172,112 @@
     send.setAttribute('href', mailto(text));
     document.getElementById('copy').textContent = 'Copy the case file';
     form.hidden = true; filed.hidden = false;
+    if (INTAKE) { state('sending'); } else { state('mail'); }
     document.getElementById('filed-h').focus();
-    say('Your case file is ready to send.');
+    if (INTAKE) { deliver(); }
   });
+
+  /* ── How the file travels ────────────────────────────────────────────────
+     Four states, and the page never says a case was received in any of them
+     but 'open', which is reached only on the endpoint's own confirmation.   */
+  var filedH = document.getElementById('filed-h');
+  var filedState = document.getElementById('filed-state');
+  var filedNote = document.getElementById('filed-note');
+  var MAIL_NOTE = filedNote.innerHTML;
+
+  function state(kind, detail) {
+    if (kind === 'mail') {
+      filedH.textContent = 'Your case file is ready to send.';
+      filedState.hidden = true; filedState.textContent = '';
+      send.hidden = false;
+      filedNote.innerHTML = MAIL_NOTE;
+      say('Your case file is ready to send.');
+      return;
+    }
+    if (kind === 'sending') {
+      filedH.textContent = 'Sending your case file to the bureau.';
+      filedState.hidden = false;
+      filedState.textContent = 'Sending. Nothing has been received yet. Your answers are still here, and this page will say plainly whether the file arrived.';
+      send.hidden = true;
+      filedNote.textContent = 'Keep this page open until it tells you one way or the other.';
+      say('Sending your case file to the bureau.');
+      return;
+    }
+    if (kind === 'open') {
+      filedH.textContent = 'Your case is open.';
+      filedState.hidden = false;
+      filedState.textContent = detail
+        ? 'The bureau has your file. Its case number is ' + detail + '. Keep a copy for yourself.'
+        : 'The bureau has your file. Keep a copy for yourself.';
+      send.hidden = true;
+      filedNote.textContent = 'What you typed is now stored in the bureau’s own records, not on this page and not in your browser. The bureau reads every file and replies to the cases it can take.';
+      say('Your case is open.' + (detail ? ' Case number ' + detail + '.' : ''));
+      return;
+    }
+    /* 'failed' */
+    filedH.textContent = 'The file did not reach the bureau.';
+    filedState.hidden = false;
+    filedState.textContent = 'Nothing was received and nothing was stored'
+      + (detail ? ' (' + detail + ')' : '')
+      + '. Nothing you typed is lost: the file is below. Send it by mail instead, or copy it and try again later.';
+    send.hidden = false;
+    filedNote.innerHTML = MAIL_NOTE;
+    say('The file did not reach the bureau. Send it by mail instead.');
+  }
+
+  function caseBody() {
+    var door = DOORS[checked('door')];
+    return {
+      door: door ? door.name : '',
+      subject: val('subject'),
+      decision: checked('decision'),
+      belief: val('belief'),
+      settle: val('settle'),
+      audience: document.getElementById('audience').value,
+      name: val('name'),
+      organization: val('org'),
+      email: val('email'),
+      opened: today(),
+      trap: val('trap')
+    };
+  }
+
+  /* The endpoint answers HTTP 200 even when it refuses, so the verdict is read
+     from the body. A missing or false 'ok' is a failure, never a success. */
+  function deliver() {
+    var done = false;
+    function fail(why) { if (!done) { done = true; state('failed', why); } }
+    function win(number) { if (!done) { done = true; state('open', number); } }
+    var timer = window.setTimeout(function () { fail('no answer in 20 seconds'); }, 20000);
+    if (!window.fetch) { window.clearTimeout(timer); fail('this browser cannot send it'); return; }
+    window.fetch(INTAKE, {
+      method: 'POST',
+      /* text/plain keeps the browser from sending a preflight the endpoint
+         cannot answer. The body is still JSON. */
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(caseBody())
+    }).then(function (res) {
+      return res.text();
+    }).then(function (body) {
+      window.clearTimeout(timer);
+      var answer = null;
+      try { answer = JSON.parse(body); } catch (e) { answer = null; }
+      if (!answer || answer.ok !== true) {
+        fail(answer && answer.error ? String(answer.error).slice(0, 80) : 'the bureau refused the file');
+        return;
+      }
+      win(answer.caseNumber ? String(answer.caseNumber).slice(0, 40) : '');
+    }, function () {
+      window.clearTimeout(timer);
+      fail('this page could not reach the bureau');
+    });
+  }
+
+  /* With an endpoint configured, the page says so before anything is typed. */
+  if (INTAKE) {
+    document.getElementById('intake-privacy').textContent =
+      'What you type is sent to the bureau when you open the file, and stored in the bureau’s own records. It is not stored on this page or in your browser. Leave out any patient’s name or identifying detail.';
+  }
 
   document.getElementById('edit').addEventListener('click', function () {
     filed.hidden = true; form.hidden = false; show(0, true);
@@ -1049,6 +1296,115 @@
 
   show(0, false);
   outline();
+})();
+
+/* ── Cases opened ───────────────────────────────────────────────────────────
+   Shown only when the endpoint answers with a count. No endpoint, no answer,
+   or an answer the page cannot read: the line stays hidden. A hidden counter
+   never stands for zero. */
+(function () {
+  var box = document.getElementById('cases-opened');
+  if (!box || !INTAKE || !window.fetch) { return; }
+  window.fetch(INTAKE + (INTAKE.indexOf('?') === -1 ? '?' : '&') + 'count=1')
+    .then(function (res) { return res.text(); })
+    .then(function (body) {
+      var answer = null;
+      try { answer = JSON.parse(body); } catch (e) { return; }
+      if (!answer || answer.ok !== true || typeof answer.cases !== 'number' || answer.cases < 0) { return; }
+      var n = Math.floor(answer.cases);
+      box.textContent = n === 1 ? '1 case has been opened here so far.'
+                                : n + ' cases have been opened here so far.';
+      box.hidden = false;
+    }, function () { /* no counter, and the page says nothing about the count */ });
+})();
+
+/* ── The Ledger ─────────────────────────────────────────────────────────────
+   Reads ledger.json beside this page. Three outcomes, each worded for what it
+   is: fingerprints found, no file yet, or a file this page could not read.
+   The third is never reported as the second. */
+(function () {
+  var count = document.getElementById('ledger-count');
+  var live = document.getElementById('ledger-live');
+  var list = document.getElementById('ledger-list');
+  var find = document.getElementById('ledger-find');
+  var found = document.getElementById('ledger-found');
+  var details = document.getElementById('ledger-details');
+  if (!count || !live || !list || !find || !found || !details) { return; }
+
+  var NONE = 'No fingerprints are posted yet. When the bureau posts the first of them, they will appear here with the date they went up.';
+  var BROKEN = 'This page could not read the Ledger’s file, so no fingerprints are shown. That is a fault here, not a statement that there are none.';
+
+  if (!window.fetch) { count.textContent = BROKEN; return; }
+
+  function draw(entries, published) {
+    var rows = [];
+    entries.forEach(function (entry) {
+      var print = String(entry.commitment || '');
+      var li = document.createElement('li');
+      var seq = document.createElement('span');
+      seq.className = 'seq';
+      seq.textContent = String(entry.seq === undefined ? '' : entry.seq);
+      var code = document.createElement('span');
+      code.className = 'print';
+      code.textContent = print;
+      var when = document.createElement('span');
+      when.className = 'when';
+      when.textContent = String(entry.published || published || '');
+      li.appendChild(seq); li.appendChild(code); li.appendChild(when);
+      list.appendChild(li);
+      rows.push({ li: li, print: print.toLowerCase() });
+    });
+
+    var dates = {};
+    entries.forEach(function (e) { if (e.published) { dates[e.published] = true; } });
+    var days = Object.keys(dates).sort();
+    var when = days.length === 1 ? ' Posted ' + days[0] + '.'
+             : (days.length > 1 ? ' Posted between ' + days[0] + ' and ' + days[days.length - 1] + '.' : '');
+    count.textContent = (entries.length === 1 ? '1 fingerprint is on this page.'
+                                              : entries.length + ' fingerprints are on this page.') + when;
+    live.hidden = false;
+
+    find.addEventListener('input', function () {
+      var q = find.value.replace(/\s+/g, '').toLowerCase();
+      if (q === '') {
+        rows.forEach(function (r) { r.li.hidden = false; r.li.classList.remove('is-hit'); });
+        found.textContent = '';
+        return;
+      }
+      var hits = 0;
+      rows.forEach(function (r) {
+        var hit = r.print.indexOf(q) !== -1;
+        r.li.hidden = !hit;
+        r.li.classList.toggle('is-hit', hit);
+        if (hit) { hits += 1; }
+      });
+      details.open = true;
+      found.textContent = hits === 0
+        ? 'No fingerprint on this page matches that.'
+        : (hits === 1 ? '1 of the ' + rows.length + ' fingerprints matches that.'
+                      : hits + ' of the ' + rows.length + ' fingerprints match that.');
+    });
+  }
+
+  window.fetch('ledger.json', { cache: 'no-store' }).then(function (res) {
+    if (res.status === 404) { count.textContent = NONE; return null; }
+    if (!res.ok) { count.textContent = BROKEN; return null; }
+    return res.text();
+  }).then(function (body) {
+    if (body === null) { return; }
+    var data;
+    try { data = JSON.parse(body); } catch (e) { count.textContent = BROKEN; return; }
+    if (!data || !Array.isArray(data.entries)) { count.textContent = BROKEN; return; }
+    var entries = data.entries.filter(function (e) {
+      return e && typeof e.commitment === 'string' && /^[0-9a-f]{64}$/.test(e.commitment);
+    });
+    /* A fingerprint this page cannot read is a fault to report, not a reason
+       to show a shorter list. Checked before the empty case, so one unreadable
+       entry is never reported as no entries. */
+    if (entries.length !== data.entries.length) { count.textContent = BROKEN; return; }
+    if (entries.length === 0) { count.textContent = NONE; return; }
+    draw(entries, data.published);
+  }, function () { count.textContent = BROKEN; });
 })();
 </script>
 <script id="fos-gate-script">
