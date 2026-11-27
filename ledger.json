@@ -1,0 +1,341 @@
+{
+ "entries": [
+  {
+   "commitment": "9050515a93fbf4e2fb43d552256cd3cafc806344b70a949c91c7984b765ff5cc",
+   "published": "2026-11-27",
+   "seq": 1
+  },
+  {
+   "commitment": "1eb71e65586fab0646164660ffaa909f43bbe41b5c5caae717f5d5e01ce5fe5c",
+   "published": "2026-11-27",
+   "seq": 2
+  },
+  {
+   "commitment": "82467eab5a116df592ef22660948202dc9050d860e161ea4be6b0913bafeb0f0",
+   "published": "2026-11-27",
+   "seq": 3
+  },
+  {
+   "commitment": "433fd0115522e38369183705ec20225762d2527b8b6460e336a57a3e83d19018",
+   "published": "2026-11-27",
+   "seq": 4
+  },
+  {
+   "commitment": "3aac9483bb14b27d364e9d73f77fdf50daee49aff86e3a27895cfe4a63c1e1b1",
+   "published": "2026-11-27",
+   "seq": 5
+  },
+  {
+   "commitment": "a97faf4bc33cd2d03bf49baf27f04d1e2e02da9aad9bf35dfac9f6a17477bf5b",
+   "published": "2026-11-27",
+   "seq": 6
+  },
+  {
+   "commitment": "659f222d24e464314ae64f62ae2a121615dcb7328922c0bdb3e8c509b8b0aad6",
+   "published": "2026-11-27",
+   "seq": 7
+  },
+  {
+   "commitment": "788988375e41eeaf5dfdbf14cc2f6b770cc84dfe2e49b17ec437e6bc6851174c",
+   "published": "2026-11-27",
+   "seq": 8
+  },
+  {
+   "commitment": "ae87082a7e2f9c256cfc58807bb2d5444d47302be7844b96457cdbe7fe7d0fbf",
+   "published": "2026-11-27",
+   "seq": 9
+  },
+  {
+   "commitment": "14889c0ee231a8ff4ed544ea7bd610b418cc764e5f1bc05ae779810710333faa",
+   "published": "2026-11-27",
+   "seq": 10
+  },
+  {
+   "commitment": "db125912f584184b02ac16521314e3573ad51dc38f626142db61a5192398d420",
+   "published": "2026-11-27",
+   "seq": 11
+  },
+  {
+   "commitment": "58e3583002660de41521c8949f247021cc85c32db8fe404fc9f7004e662188d5",
+   "published": "2026-11-27",
+   "seq": 12
+  },
+  {
+   "commitment": "c4d79181f701959cbf01280dda0ff957940076b033213801d30ca5555a5f722d",
+   "published": "2026-11-27",
+   "seq": 13
+  },
+  {
+   "commitment": "2ac41fb550129af3cc8c7eb334d4f2fcdcb52947e5b7a7ee88a080e411bc06da",
+   "published": "2026-11-27",
+   "seq": 14
+  },
+  {
+   "commitment": "5ef6db2aa1cef90401fb38bd82d0e9a64437f898d0756ef38e58e5acee014174",
+   "published": "2026-11-27",
+   "seq": 15
+  },
+  {
+   "commitment": "c67e59c24027673a0eb362f645f4582ae10694900cac87cf801e6913aa49ba1e",
+   "published": "2026-11-27",
+   "seq": 16
+  },
+  {
+   "commitment": "23646e18d60c72b466e0957b6e8120f2c6195d8853bc343ead77654fed56daaf",
+   "published": "2026-11-27",
+   "seq": 17
+  },
+  {
+   "commitment": "ae0995e462f9d82c408d26c1919bb7dd832281662c785cf4563344e49253bd4a",
+   "published": "2026-11-27",
+   "seq": 18
+  },
+  {
+   "commitment": "6a3fea31ce7709a1e42c8e2b07a3ed8b89c84bcaf51abc0c41e3a93426f65433",
+   "published": "2026-11-27",
+   "seq": 19
+  },
+  {
+   "commitment": "eaccde68194d661e562ef8877fbb3b5c8d1e2677e89e2853ec29edd9fa533b04",
+   "published": "2026-11-27",
+   "seq": 20
+  },
+  {
+   "commitment": "029eba1a1abc5db1bf0eebda12795c78c4039aafb3c6b296302185eeecef9805",
+   "published": "2026-11-27",
+   "seq": 21
+  },
+  {
+   "commitment": "0e0c8e5cd3a5fc7d2851101c7ec35f1217d80d43f57360607d19b802a8b77a71",
+   "published": "2026-11-27",
+   "seq": 22
+  },
+  {
+   "commitment": "0d13abad92dde23cc0740cdeef22ab5b2b794f69f8221323327dd8d5786eaa00",
+   "published": "2026-11-27",
+   "seq": 23
+  },
+  {
+   "commitment": "fa576c491e7f1a5cb55dbe1ad933e96511785ee13b5bb02c73b360c4c288b966",
+   "published": "2026-11-27",
+   "seq": 24
+  },
+  {
+   "commitment": "00a0d5577ebe44840cd06d5274d2d6494383e47a1e4907785195058c0b133f80",
+   "published": "2026-11-27",
+   "seq": 25
+  },
+  {
+   "commitment": "ddb2bc6da188df5cedc8defb1f6f3c024f9519a69c798d65831182df47dcb853",
+   "published": "2026-11-27",
+   "seq": 26
+  },
+  {
+   "commitment": "783ad054c7737a160cfa66d6dbcb17fb493bb2be79fbe4980d5fe643e9aa3b48",
+   "published": "2026-11-27",
+   "seq": 27
+  },
+  {
+   "commitment": "c6366536359218152980d0e0e8484394d93729f348a2fce1aed89c464395e731",
+   "published": "2026-11-27",
+   "seq": 28
+  },
+  {
+   "commitment": "9c3bc37dd8ff3650db6eee0760399681b7facbfe9d4231ca0070647d36a22396",
+   "published": "2026-11-27",
+   "seq": 29
+  },
+  {
+   "commitment": "3ba80443670ce2829664ea7fc5bf63fb0b3b2e5a59aac982a2c6cb32a445171a",
+   "published": "2026-11-27",
+   "seq": 30
+  },
+  {
+   "commitment": "2952ca52a84deea761d360e9c01e9bbd2c9c7686d7b39b4620947557b0ce0fbf",
+   "published": "2026-11-27",
+   "seq": 31
+  },
+  {
+   "commitment": "237156838211ca4f9bddd5fe098a28dc6c5aff17bb59fb0595b223bc5c80d07c",
+   "published": "2026-11-27",
+   "seq": 32
+  },
+  {
+   "commitment": "ec70233df86db8f6db8f17b4431de4b96f2657e2de122b0cc991ce16c55e5565",
+   "published": "2026-11-27",
+   "seq": 33
+  },
+  {
+   "commitment": "ea0f56a17553d2758d8fde38868de794af5c0b42fabceacb33ca452cdd3902eb",
+   "published": "2026-11-27",
+   "seq": 34
+  },
+  {
+   "commitment": "50073db37254eb51c5d39416867ff606774ef0bb9085cbc7bfb561475222b7c5",
+   "published": "2026-11-27",
+   "seq": 35
+  },
+  {
+   "commitment": "a96330a954ee20e062b79353a7037c6bd822a54dd78ec694adfaa413b31e9400",
+   "published": "2026-11-27",
+   "seq": 36
+  },
+  {
+   "commitment": "1cffeb1a465cd270f3e00d78042bbfbe128b151b0ccd897baf9f5c6ff9a56ae1",
+   "published": "2026-11-27",
+   "seq": 37
+  },
+  {
+   "commitment": "5321b97723c24723beef1298387c512cbf1f8b1b1cafd893b552c728ca634752",
+   "published": "2026-11-27",
+   "seq": 38
+  },
+  {
+   "commitment": "9c5355161a2abb6e4cc26ce338a56177ce3e964d3aa5c3ca8ea9ea3f5157eec6",
+   "published": "2026-11-27",
+   "seq": 39
+  },
+  {
+   "commitment": "9fa5ef513d8f83b60c7f3cbfdea74cb04166c3a6cbbb8eed7f218d6920b8b6d2",
+   "published": "2026-11-27",
+   "seq": 40
+  },
+  {
+   "commitment": "e15de2a4ee727cdceab5591fa205dc1f5c5198bb5e64330d44c30d496a3cf677",
+   "published": "2026-11-27",
+   "seq": 41
+  },
+  {
+   "commitment": "1fca6a7e9c1c5b9c8ae09b72ecb8bf4461bac23fababff2f51b223664055c08b",
+   "published": "2026-11-27",
+   "seq": 42
+  },
+  {
+   "commitment": "b8ebaa041f98e8b51727b738cd0208a8ade9f69072366231334de1c5e073b96c",
+   "published": "2026-11-27",
+   "seq": 43
+  },
+  {
+   "commitment": "4ef30ec232e1533da418dc14b8cfd58c27d4cfd074a6d5cb9a7b91ee6dfead6c",
+   "published": "2026-11-27",
+   "seq": 44
+  },
+  {
+   "commitment": "1c7d314897b1fc9dad68c8070d189849c8f47acb5f4191d7a213dda3e67708df",
+   "published": "2026-11-27",
+   "seq": 45
+  },
+  {
+   "commitment": "019308eb618d504ac49e952a14842138e1f4c03a0b1f17b8a642aaf45297091b",
+   "published": "2026-11-27",
+   "seq": 46
+  },
+  {
+   "commitment": "c2ec0dd63938d209b8f81b1ce7ec9a066bf93785f5b9b24a1d5beeb15cee8d75",
+   "published": "2026-11-27",
+   "seq": 47
+  },
+  {
+   "commitment": "ae912429d9be8caf319b41cd5d8ec31e5aa8e5220dfc6642ba3465f30bbc85db",
+   "published": "2026-11-27",
+   "seq": 48
+  },
+  {
+   "commitment": "4550dda46e9819bd1cf84982a1f473f353fa644fe6674985727349d8c77c451b",
+   "published": "2026-11-27",
+   "seq": 49
+  },
+  {
+   "commitment": "d5432aad146fa5e229deec0884c0e3835ef865711e9a8ba47c5c9a275394287a",
+   "published": "2026-11-27",
+   "seq": 50
+  },
+  {
+   "commitment": "674a3c7412d2f191bcafef948f1c50304c573c7bac3bfccb0fb76bf7e03746b8",
+   "published": "2026-11-27",
+   "seq": 51
+  },
+  {
+   "commitment": "a11eea107d1140e32d328ed3ba0afd5ecf25c328fdb61d8a75f745c887243c5a",
+   "published": "2026-11-27",
+   "seq": 52
+  },
+  {
+   "commitment": "d55149026bebbcbfa7084ed3e3da548349d3287315d9312acf89a5f05728db50",
+   "published": "2026-11-27",
+   "seq": 53
+  },
+  {
+   "commitment": "3bc62f7fc5ccbaeee1ec559a950c49a33add107b1c9aba29e3a50181618faaf1",
+   "published": "2026-11-27",
+   "seq": 54
+  },
+  {
+   "commitment": "5c326dea7ad07c636e21213f4276790459f9ae5c343c5364fbfcae682f302cd3",
+   "published": "2026-11-27",
+   "seq": 55
+  },
+  {
+   "commitment": "f5e514e720b42e39dca9bc8576c26283a8ede35c80fbcde03d026ba1ddbe7e21",
+   "published": "2026-11-27",
+   "seq": 56
+  },
+  {
+   "commitment": "84f8305d83417dde2823caf1157cffd420f5086a019cfb99f97ab59801be50ba",
+   "published": "2026-11-27",
+   "seq": 57
+  },
+  {
+   "commitment": "f7064d95e64e0b6786a7af39e85a43d3850eee6337edc76808549c395037df35",
+   "published": "2026-11-27",
+   "seq": 58
+  },
+  {
+   "commitment": "62120ce9b3d286cd343d73d0e7191e076d83a1e9a725bcf9d556d5f72da00273",
+   "published": "2026-11-27",
+   "seq": 59
+  },
+  {
+   "commitment": "6a5beeaa5ebd64de4fe8425fa4e5a9bbe82468a5c4df507c6bb8b22e7bed587a",
+   "published": "2026-11-27",
+   "seq": 60
+  },
+  {
+   "commitment": "496ffcdb60f7469bf8407bb01706e263b89f3e6c2e030567599d74986113a0cb",
+   "published": "2026-11-27",
+   "seq": 61
+  },
+  {
+   "commitment": "41c69c66cf4df171b6ca2747ce415b3419a8f65fe9f2994795acf8fe2dd814fc",
+   "published": "2026-11-27",
+   "seq": 62
+  },
+  {
+   "commitment": "5c81ec38e59fc002e61065f929ead791af6f3b7dde4ccd366c74346382d436e5",
+   "published": "2026-11-27",
+   "seq": 63
+  },
+  {
+   "commitment": "0ed7aaa0f9d0eb790d906a619afcab6ad8af0872f2e4deb6755bffecde64967a",
+   "published": "2026-11-27",
+   "seq": 64
+  },
+  {
+   "commitment": "55db7bbbca71dc7eb64873a7ac32a623215e30a88b3a65b94c69e1d22a052b00",
+   "published": "2026-11-27",
+   "seq": 65
+  },
+  {
+   "commitment": "90cbed3e158c820144babcdbd6aaf26107b3b6a8ba2b52e66fff0e2d171d5dea",
+   "published": "2026-11-27",
+   "seq": 66
+  },
+  {
+   "commitment": "36ec6bf5ab80e57d021edaf924bb37ca2d9b3f26c3148a446816b666d62c2618",
+   "published": "2026-11-27",
+   "seq": 67
+  }
+ ],
+ "published": "2026-11-27",
+ "version": 1
+}
